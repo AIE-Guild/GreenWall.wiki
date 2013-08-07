@@ -1,1 +1,1 @@
-Welcome to the GreenWall wiki!
+![GreenWall](http://i.imgur.com/I8pT3ba.png)
