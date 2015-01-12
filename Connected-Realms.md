@@ -1,8 +1,8 @@
-Blizzard introduced connected realms in [patch 5.4](http://us.battle.net/wow/en/blog/10551009).  It is a feature that allows players to join guilds that exist on a limited set of realms that are associated with the player's realm.
+Blizzard introduced connected realms in [patch 5.4](http://us.battle.net/wow/en/blog/10551009).  It is a feature that allows players to join guilds that exist on a limited set of realms that are associated with the player's realm.  Blizzard publishes a [list of all connected realms](http://eu.battle.net/wow/en/forum/topic/8715582685).
 
-Blizzard publishes a [list of all connected realms](http://eu.battle.net/wow/en/forum/topic/8715582685).
+GreenWall fully supports the confederation of guilds across connected realms, but the configuration of GreenWall on realms that are connected to other realms requires additional are in configuration.
 
-# Who is affected
+# The problem
 
 If you are using GreenWall to connect guilds on connected realms, some of your players may see duplicate messages from other members.  Some of the messages will display `<->` as the guild tag when tagging is enabled.
 
