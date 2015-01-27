@@ -7,6 +7,10 @@ Welcome to the GitHub wiki for GreenWall!  Here you will find all of the officia
 * [[Configuration Guide]], for details on all of the configuration options.
 * [[Connected Realms]], how to avoid issues with GreenWall on connected realms.
 
+## Developer Documentation ##
+
+* [[Confederation Message Specification]], format of the messages sent between GreenWall clients.
+
 ## Distribution ##
 
 These are the official distribution sites.
