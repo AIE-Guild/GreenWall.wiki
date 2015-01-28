@@ -2,7 +2,7 @@ This document is a specification of the message syntax used by the GreenWall add
 
 The message format is specified in [Augmented Backus-Naur Form][1] (ABNF).
 
-## Version 1 Format ##
+## Version 1 Transport Layer ##
 
 ### Syntax ###
 
@@ -57,20 +57,21 @@ CMCHAR		= %x01-09 / %x0B-7B / %x7C-7E
   <dd>The content of the message.</dd>
 </dl>
 
-## Version 2 Format ##
+## Version 2 Transport Layer ##
 
 ### Syntax ###
 
 ```
 message		= *( segment ) termseg
 
-segment		= opcode "#" tag "#" e-flags "#" data
-termseg		= opcode "#" tag "#" o-flags "#" data
+segment		= version "#" tag "#" e-flags "#" sequence "#" data
+termseg		= version "#" tag "#" o-flags "#" sequence "#" data
 
 tag       	= *( %x01-09 / %x0B-39 / %x3B-7B / %x7C-7E )
-opcode    	= "2"
+version    	= "2"
 e-flags  	= EB32HEX
 o-flags		= OB32HEX
+sequence        = EB32HEX / OB32HEX
 data	   	= *( CMCHAR )
 
 EB32HEX		= "0" / "2" / "4" / "6" / "8" / "A" / "C" / "E" 
