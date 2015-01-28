@@ -11,12 +11,14 @@ The message format is given in a simplified summary overview, followed by a more
 ### ABNF ###
 
 ```
-message   = opcode "#" tag "#" reserved "#" content    ; must be no longer than 255 characters in length.
+message		= opcode "#" tag "#" reserved "#" data
 
-tag       = *( %x01-09 / %x0B-39 / %x3B-7B / %x7C-7E )
-opcode    = "C" / "A" / "B" / "N" / "R" / "M"
-reserved  = ""
-content   = *( %x01-09 / %x0B-7B / %x7C-7E )
+tag       	= *( CMCHAR )
+opcode    	= "C" / "A" / "B" / "N" / "R" / "M"
+reserved  	= ""
+data	   	= *( CMCHAR )
+
+CMCHAR		= %x01-09 / %x0B-7B / %x7C-7E
 ```
 
 ### Variables ###
