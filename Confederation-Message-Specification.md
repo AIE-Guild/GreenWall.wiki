@@ -1,14 +1,10 @@
 This document is a specification of the message syntax used by the GreenWall add-on.  This is intended for developers who wish to extend GreenWall, write their own client, or write another add-on which communicates directly with GreenWall.
 
-The message format is given in a simplified summary overview, followed by a more explicit definition in [Augmented Backus-Naur Form][1] (ABNF).
+The message format is specified in [Augmented Backus-Naur Form][1] (ABNF).
 
 ## Version 1 Format ##
 
-### Summary ###
-
-> __*tag*__#__*opcode*__##__*content*__
-
-### ABNF ###
+### Syntax ###
 
 ```
 message		= opcode "#" tag "#" reserved "#" data
@@ -61,7 +57,30 @@ CMCHAR		= %x01-09 / %x0B-7B / %x7C-7E
   <dd>The content of the message.</dd>
 </dl>
 
-## Version 2 ##
+## Version 2 Format ##
+
+### Syntax ###
+
+```
+message		= *( segment ) termseg
+
+segment		= opcode "#" tag "#" e-flags "#" data
+termseg		= opcode "#" tag "#" o-flags "#" data
+
+tag       	= *( %x01-09 / %x0B-39 / %x3B-7B / %x7C-7E )
+opcode    	= "2"
+e-flags  	= EB32HEX
+o-flags		= OB32HEX
+data	   	= *( CMCHAR )
+
+EB32HEX		= "0" / "2" / "4" / "6" / "8" / "A" / "C" / "E" 
+EB32HEX		=/ "G" / "I" / "K" / "M" / "O" / "Q" / "S" / "U"
+
+OB32HEX		= "1" / "3" / "5" / "7" / "9" / "B" / "D" / "F"
+OB32HEX		=/ "H" / "J" / "L" / "N" / "P" / "R" / "T" / "V"
+
+CMCHAR		= %x01-09 / %x0B-7B / %x7C-7E
+```
 
 
 [1]: http://en.wikipedia.org/wiki/Augmented_Backus%E2%80%93Naur_Form
