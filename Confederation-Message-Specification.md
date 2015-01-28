@@ -2,11 +2,11 @@ This document is a specification of the message syntax used by the GreenWall add
 
 The message format is given in a simplified summary overview, followed by a more explicit definition in [Augmented Backus-Naur Form][1] (ABNF).
 
-## Version 1 ##
+## Version 1 Format ##
 
 ### Summary ###
 
-> _tag_#_opcode_##_content_
+> __*tag*__#__*opcode*__##__*content*__
 
 ### ABNF ###
 
@@ -22,11 +22,38 @@ content   = *( %x01-09 / %x0B-7B / %x7C-7E )
 ### Variables ###
 
 <dl>
+  <dt>message</dt>
+  <dd>The entire message must be 255 characters or shorter.</dd>
+
   <dt>tag</dt>
   <dd>This is a short identifier (or nickname) for the co-guild which the sender is a member of.</dd>
 
   <dt>opcode</dt>
   <dd>A single character indicating the type of message.</dd>
+  <dd>
+    <dl>
+      <dt>C</dt>
+      <dd>Normal chat text.</dd>
+
+      <dt>A</dt>
+      <dd>Achievement text.</dd>
+
+      <dt>B</dt>
+      <dd>Broadcast text.  This is used for system messages (e.g. "Eggloas has gone offline.").</dd>
+
+      <dt>N</dt>
+      <dd>GreenWall client notice.  Not shown to the user.</dd>
+
+      <dt>R</dt>
+      <dd>GreenWall client request.  This initiates an action by other GreenWall clients.</dd>
+
+      <dt>M</dt>
+      <dd>Addon chat text.  Not currently implemented.</dd>
+    </dl>
+  </dd>
+
+  <dt>reserved</dt>
+  <dd>Reserved for future use.  This should be an empty string.</dd>
 
   <dt>content</dt>
   <dd>The content of the message.</dd>
