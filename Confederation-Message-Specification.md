@@ -45,22 +45,20 @@ CMCHAR      = %x01-09 / %x0B-7B / %x7C-7E
 ```
 message     = *( segment ) termseg
 
-segment     = version "#" tag "#" e-flags "#" sequence "#" data
-termseg     = version "#" tag "#" o-flags "#" sequence "#" data
+segment     = version "#" c-tag "#" g-tag "#" flags "#" sequence "#" data
+termseg     = version "#" c-tag "#" g-tag "#" termflags "#" sequence "#" data
 
-tag         = *( %x01-09 / %x0B-39 / %x3B-7B / %x7C-7E )
 version     = "2"
-e-flags     = EB32HEX
-o-flags     = OB32HEX
-sequence    = EB32HEX / OB32HEX
+c-tag       = *( TAGCHAR )
+g-tag       = *( TAGCHAR )
+flags       = B32HEXLO
+termflags   = B32HEXHI
+sequence    = B32HEXLO / B32HEXHI
 data        = *( B64BCA )
 
-EB32HEX     = "0" / "2" / "4" / "6" / "8" / "A" / "C" / "E" 
-EB32HEX     =/ "G" / "I" / "K" / "M" / "O" / "Q" / "S" / "U"
-
-OB32HEX     = "1" / "3" / "5" / "7" / "9" / "B" / "D" / "F"
-OB32HEX     =/ "H" / "J" / "L" / "N" / "P" / "R" / "T" / "V"
-
+TAGCHAR     = *( %x01-09 / %x0B-39 / %x3B-7B / %x7C-7E )
+B32HEXLO    = %x30-39 / %x41-46
+B32HEXHI    = %x47-56
 B64BCA      = %x24 / %x2A / %x2D / %x30-39 / %x41-5A / %x5F / %x61-7A 
 ```
 
