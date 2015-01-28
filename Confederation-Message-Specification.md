@@ -55,6 +55,9 @@ CMCHAR      = %x01-09 / %x0B-7B / %x7C-7E
 
   <dt>content</dt>
   <dd>The content of the message.</dd>
+
+  <dt>CMCHAR</dt>
+  <dd>Characters accepted for chat messages by the [WoW API][2].
 </dl>
 
 ## Version 2 Transport Layer ##
@@ -72,7 +75,7 @@ version     = "2"
 e-flags     = EB32HEX
 o-flags     = OB32HEX
 sequence    = EB32HEX / OB32HEX
-data        = *( CMCHAR )
+data        = *( B64BCA )
 
 EB32HEX     = "0" / "2" / "4" / "6" / "8" / "A" / "C" / "E" 
 EB32HEX     =/ "G" / "I" / "K" / "M" / "O" / "Q" / "S" / "U"
@@ -80,8 +83,9 @@ EB32HEX     =/ "G" / "I" / "K" / "M" / "O" / "Q" / "S" / "U"
 OB32HEX     = "1" / "3" / "5" / "7" / "9" / "B" / "D" / "F"
 OB32HEX     =/ "H" / "J" / "L" / "N" / "P" / "R" / "T" / "V"
 
-CMCHAR      = %x01-09 / %x0B-7B / %x7C-7E
+B64BCA      = %x24 / %x2A / %x2D / %x30-39 / %x41-5A / %x5F / %x61-7A 
 ```
 
 
 [1]: http://en.wikipedia.org/wiki/Augmented_Backus%E2%80%93Naur_Form
+[2]: http://www.wowwiki.com/ValidChatMessageCharacters
