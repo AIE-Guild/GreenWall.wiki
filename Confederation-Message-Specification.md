@@ -7,14 +7,14 @@ The message format is specified in [Augmented Backus-Naur Form][1] (ABNF).
 ### Syntax ###
 
 ```
-message		= opcode "#" tag "#" reserved "#" data
+message	    = opcode "#" tag "#" reserved "#" data
 
-tag       	= *( CMCHAR )
-opcode    	= "C" / "A" / "B" / "N" / "R" / "M"
-reserved  	= ""
-data	   	= *( CMCHAR )
+tag         = *( CMCHAR )
+opcode      = "C" / "A" / "B" / "N" / "R" / "M"
+reserved    = ""
+data        = *( CMCHAR )
 
-CMCHAR		= %x01-09 / %x0B-7B / %x7C-7E
+CMCHAR      = %x01-09 / %x0B-7B / %x7C-7E
 ```
 
 ### Variables ###
@@ -62,25 +62,25 @@ CMCHAR		= %x01-09 / %x0B-7B / %x7C-7E
 ### Syntax ###
 
 ```
-message		= *( segment ) termseg
+message     = *( segment ) termseg
 
-segment		= version "#" tag "#" e-flags "#" sequence "#" data
-termseg		= version "#" tag "#" o-flags "#" sequence "#" data
+segment     = version "#" tag "#" e-flags "#" sequence "#" data
+termseg     = version "#" tag "#" o-flags "#" sequence "#" data
 
-tag       	= *( %x01-09 / %x0B-39 / %x3B-7B / %x7C-7E )
-version    	= "2"
-e-flags  	= EB32HEX
-o-flags		= OB32HEX
-sequence        = EB32HEX / OB32HEX
-data	   	= *( CMCHAR )
+tag         = *( %x01-09 / %x0B-39 / %x3B-7B / %x7C-7E )
+version     = "2"
+e-flags     = EB32HEX
+o-flags     = OB32HEX
+sequence    = EB32HEX / OB32HEX
+data        = *( CMCHAR )
 
-EB32HEX		= "0" / "2" / "4" / "6" / "8" / "A" / "C" / "E" 
-EB32HEX		=/ "G" / "I" / "K" / "M" / "O" / "Q" / "S" / "U"
+EB32HEX     = "0" / "2" / "4" / "6" / "8" / "A" / "C" / "E" 
+EB32HEX     =/ "G" / "I" / "K" / "M" / "O" / "Q" / "S" / "U"
 
-OB32HEX		= "1" / "3" / "5" / "7" / "9" / "B" / "D" / "F"
-OB32HEX		=/ "H" / "J" / "L" / "N" / "P" / "R" / "T" / "V"
+OB32HEX     = "1" / "3" / "5" / "7" / "9" / "B" / "D" / "F"
+OB32HEX     =/ "H" / "J" / "L" / "N" / "P" / "R" / "T" / "V"
 
-CMCHAR		= %x01-09 / %x0B-7B / %x7C-7E
+CMCHAR      = %x01-09 / %x0B-7B / %x7C-7E
 ```
 
 
