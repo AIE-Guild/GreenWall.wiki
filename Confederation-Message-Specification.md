@@ -19,46 +19,24 @@ CMCHAR      = %x01-09 / %x0B-7B / %x7C-7E
 
 ### Variables ###
 
-<dl>
-  <dt>message</dt>
-  <dd>The entire message must be 255 characters or shorter.</dd>
+- __message__ : The entire message must be 255 characters or shorter.
 
-  <dt>tag</dt>
-  <dd>This is a short identifier (or nickname) for the co-guild which the sender is a member of.</dd>
+- __tag__ : This is a short identifier (or nickname) for the co-guild which the sender is a member of.</dd>
 
-  <dt>opcode</dt>
-  <dd>A single character indicating the type of message.</dd>
-  <dd>
-    <dl>
-      <dt>C</dt>
-      <dd>Normal chat text.</dd>
+- __opcode__ : A single character indicating the type of message.
+  - `C` : Normal chat text.
+  - `A` : Achievement text.
+  - `B` : Broadcast text.  This is used for system messages (e.g. "Eggloas has gone offline.").
+  - `N` : GreenWall client notice.  Not shown to the user.
+  - `R` : GreenWall client request.  This initiates an action by other GreenWall clients.
+  - `M` : Addon chat text.  Not currently implemented.
 
-      <dt>A</dt>
-      <dd>Achievement text.</dd>
+- __reserved__ : Reserved for future use.  This should be an empty string.
 
-      <dt>B</dt>
-      <dd>Broadcast text.  This is used for system messages (e.g. "Eggloas has gone offline.").</dd>
+- __data__ : The content of the message, without extra encoding.
 
-      <dt>N</dt>
-      <dd>GreenWall client notice.  Not shown to the user.</dd>
+- __CMCHAR__ : ASCII character accepted for chat messages by the [WoW API][2].
 
-      <dt>R</dt>
-      <dd>GreenWall client request.  This initiates an action by other GreenWall clients.</dd>
-
-      <dt>M</dt>
-      <dd>Addon chat text.  Not currently implemented.</dd>
-    </dl>
-  </dd>
-
-  <dt>reserved</dt>
-  <dd>Reserved for future use.  This should be an empty string.</dd>
-
-  <dt>content</dt>
-  <dd>The content of the message.</dd>
-
-  <dt>CMCHAR</dt>
-  <dd>Characters accepted for chat messages by the [WoW API][2].
-</dl>
 
 ## Version 2 Transport Layer ##
 
