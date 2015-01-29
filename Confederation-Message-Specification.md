@@ -109,6 +109,19 @@ Data carried within the message segments is encoded using [base64url][4] in orde
 | 14    | `O`  | 30    | `e`  | 46    | `u`  | 62    | `-`  |
 | 15    | `P`  | 31    | `f`  | 47    | `v`  | 63    | `_`  |
 
+The only differences from the standard are the substitution of `$` for `S` and `*` for `s`, but the entire mapping has been included here for reference.
+
+### Segment Flags ###
+
+The __flags__/__termflags__ field is a 5-bit vector representing the following boolean flags.
+
+| Bit | Decimal | Octal | Hexadecimal | Constant | Use |
+| :-: | :-----: | :---: | :---------: | :------: | --- |
+| 0 | 16 | 020 | 0x10 | `GW_MSG_END` | Last segment in the message |
+| 1 | 8  | 010 | 0x08 | `GW_MSG_CTL` | Administrative control message |
+| 2 | 4  | 004 | 0x04 | `GW_MSG_REQ` | Administrative request message |
+| 3 | 2  | 002 | 0x02 | `GW_MSG_RES` | Administrative response message |
+| 4 | 1  | 001 | 0x01 | - | Reserved |
 
 [1]: http://en.wikipedia.org/wiki/Augmented_Backus%E2%80%93Naur_Form
 [2]: http://www.wowwiki.com/ValidChatMessageCharacters
