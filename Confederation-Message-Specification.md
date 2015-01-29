@@ -51,14 +51,14 @@ termseg     = version "#" c-tag "#" g-tag "#" termflags "#" sequence "#" data
 version     = "2"
 c-tag       = *( TAGCHAR )
 g-tag       = *( TAGCHAR )
-flags       = B32HEXLO
-termflags   = B32HEXHI
-sequence    = B32HEXLO / B32HEXHI
+flags       = B32HLO
+termflags   = B32HHI
+sequence    = B32HLO / B32HHI
 data        = *( B64BCA )
 
 TAGCHAR     = *( %x01-09 / %x0B-39 / %x3B-7B / %x7C-7E )
-B32HEXLO    = %x30-39 / %x41-46
-B32HEXHI    = %x47-56
+B32HLO      = %x30-39 / %x41-46
+B32HHI      = %x47-56
 B64BCA      = %x24 / %x2A / %x2D / %x30-39 / %x41-5A / %x5F / %x61-7A 
 ```
 
