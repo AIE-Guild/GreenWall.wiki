@@ -1,4 +1,4 @@
-This document is a specification of the message syntax used by the GreenWall add-on.  This is intended for developers who wish to extend GreenWall, write their own client, or write another add-on which communicates directly with GreenWall.
+This document is a specification of the message syntax used by the GreenWall add-on.  This is intended as a reference for developers who wish to extend GreenWall, write their own client, or write another add-on which communicates directly with GreenWall.
 
 The message format is specified in [Augmented Backus-Naur Form][1] (ABNF).
 
