@@ -123,6 +123,27 @@ The __flags__/__termflags__ field is a 5-bit vector representing the following b
 | 3 | 2  | 002 | 0x02 | `GW_MSG_RES` | Administrative response message |
 | 4 | 1  | 001 | 0x01 | - | Reserved |
 
+### Flag Vector and Sequence Number Encoding ###
+
+The segment flag vector, a 5-bit boolean vector, and the segment sequence number, an unsigned integer from 0 to 31, are both encoded in a single ASCII character using [base32hex][3] encoding without padding.
+
+| Value | Char | Value | Char | Value | Char | Value | Char |
+| :---: | :--: | :---: | :--: | :---: | :--: | :---: | :--: |
+| 0     | `0`  | 8     | `8`  | 16    | `G`  | 24    | `O`  |
+| 1     | `1`  | 9     | `9`  | 17    | `H`  | 25    | `P`  |
+| 2     | `2`  | 10    | `A`  | 18    | `I`  | 26    | `Q`  |
+| 3     | `3`  | 11    | `B`  | 19    | `J`  | 27    | `R`  |
+| 4     | `4`  | 12    | `C`  | 20    | `K`  | 28    | `S`  |
+| 5     | `5`  | 13    | `D`  | 21    | `L`  | 29    | `T`  |
+| 6     | `6`  | 14    | `E`  | 22    | `M`  | 30    | `U`  |
+| 7     | `7`  | 15    | `F`  | 23    | `N`  | 31    | `V`  |
+
+This does not differ from the standard, but the mapping has been included here for reference.
+
+## Version 2 Adaptation Layer ##
+
+:construction: *This section in progress.* :construction: 
+
 [1]: http://en.wikipedia.org/wiki/Augmented_Backus%E2%80%93Naur_Form
 [2]: http://www.wowwiki.com/ValidChatMessageCharacters
 [3]: http://tools.ietf.org/html/rfc4648#section-7
