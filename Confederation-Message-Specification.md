@@ -117,10 +117,10 @@ The __flags__/__termflags__ field is a 5-bit vector representing the following b
 
 | Bit | Decimal | Octal | Hexadecimal | Constant | Use |
 | :-: | :-----: | :---: | :---------: | :------: | --- |
-| 0 | 16 | 020 | 0x10 | `GW_MSG_END` | Last segment in the message |
-| 1 | 8  | 010 | 0x08 | `GW_MSG_CTL` | Administrative control message |
-| 2 | 4  | 004 | 0x04 | `GW_MSG_REQ` | Administrative request message |
-| 3 | 2  | 002 | 0x02 | `GW_MSG_RES` | Administrative response message |
+| 0 | 16 | 020 | 0x10 | `GW_SEG_END` | Last segment in the message |
+| 1 | 8  | 010 | 0x08 | `GW_SEG_CTL` | Administrative control message |
+| 2 | 4  | 004 | 0x04 | `GW_SEG_REQ` | Administrative request message |
+| 3 | 2  | 002 | 0x02 | `GW_SEG_RES` | Administrative response message |
 | 4 | 1  | 001 | 0x01 | - | Reserved |
 
 ### Flag Vector and Sequence Number Encoding ###
