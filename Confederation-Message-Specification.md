@@ -48,12 +48,12 @@ CMCHAR      = %x01-09 / %x0B-7B / %x7C-7E
 ```
 message     = *( segment ) termseg
 
-segment     = version "#" conf-id "#" guild-id "#" flags "#" sequence "#" data
-termseg     = version "#" conf-id "#" guild-id "#" termflags "#" sequence "#" data
+segment     = version "#" guild-id "#" conf-id "#" flags sequence "#" data
+termseg     = version "#" guild-id "#" conf-id "#" termflags sequence "#" data
 
 version     = "2"
-conf-id     = *( TAGCHAR )
 guild-id    = *( TAGCHAR )
+conf-id     = *( TAGCHAR )
 flags       = B32HLO
 termflags   = B32HHI
 sequence    = B32HLO / B32HHI
