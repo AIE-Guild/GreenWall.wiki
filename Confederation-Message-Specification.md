@@ -52,8 +52,8 @@ segment     = version "#" guild-id "#" conf-id "#" flags sequence "#" data
 termseg     = version "#" guild-id "#" conf-id "#" termflags sequence "#" data
 
 version     = "2"
-guild-id    = *( TAGCHAR )
-conf-id     = *( TAGCHAR )
+guild-id    = *24( TAGCHAR )
+conf-id     = *24( TAGCHAR )
 flags       = B32HLO
 termflags   = B32HHI
 sequence    = B32HLO / B32HHI
