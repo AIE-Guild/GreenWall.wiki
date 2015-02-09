@@ -14,7 +14,7 @@ opcode      = "C" / "A" / "B" / "N" / "R" / "M"
 reserved    = ""
 data        = *( CMCHAR )
 
-TAGCHAR     = %x01-09 / %x0B-39 / %x3B-7B / %x7C-7E
+TAGCHAR     = %x20-22 / %24-7B / %x7D-7E
 CMCHAR      = %x01-09 / %x0B-7B / %x7C-7E
 ```
 
@@ -59,7 +59,7 @@ termflags   = B32HHI
 sequence    = B32HLO / B32HHI
 data        = *( B64BCA )
 
-TAGCHAR     = %x01-09 / %x0B-39 / %x3B-7B / %x7C-7E
+TAGCHAR     = %x20-22 / %24-7B / %x7D-7E
 B32HLO      = %x30-39 / %x41-46
 B32HHI      = %x47-56
 B64BCA      = %x24 / %x2A / %x2D / %x30-39 / %x41-5A / %x5F / %x61-7A 
