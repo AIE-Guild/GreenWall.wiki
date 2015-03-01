@@ -88,6 +88,49 @@ B64BCA      = %x24 / %x2A / %x2D / %x30-39 / %x41-5A / %x5F / %x61-7A
 
 ### Data Encoding ###
 
+Data carried within the message segments is encoded using Base64URL encoding in order to protect the integrity of the data and allow for encryption of the data.
+
+### Segment Flags ###
+
+The __flags__/__termflags__ field is a 5-bit vector representing the following boolean flags.
+
+| Bit | Decimal | Octal | Hexadecimal | Constant | Use |
+| :-: | :-----: | :---: | :---------: | :------: | --- |
+| 0 | 16 | 020 | 0x10 | `GW_SEG_END` | Last segment in the message |
+| 1 | 8  | 010 | 0x08 | `GW_SEG_CTL` | Administrative control message |
+| 2 | 4  | 004 | 0x04 | `GW_SEG_REQ` | Administrative request message |
+| 3 | 2  | 002 | 0x02 | `GW_SEG_RES` | Administrative response message |
+| 4 | 1  | 001 | 0x01 | - | Reserved |
+
+### Flag Vector and Sequence Number Encoding ###
+
+The segment flag vector, a 5-bit boolean vector, and the segment sequence number, an unsigned integer from 0 to 31, are both encoded in a single ASCII character using Base32Hex encoding without padding.
+
+## Version 2 Adaptation Layer ##
+
+:construction: *This section in progress.* :construction: 
+
+## Appendices ##
+
+### Base32Hex Encoding ###
+
+The segment flag vector, a 5-bit boolean vector, and the segment sequence number, an unsigned integer from 0 to 31, are both encoded in a single ASCII character using [base32hex][3] encoding without padding.
+
+| Value | Char | Value | Char | Value | Char | Value | Char |
+| :---: | :--: | :---: | :--: | :---: | :--: | :---: | :--: |
+| 0     | `0`  | 8     | `8`  | 16    | `G`  | 24    | `O`  |
+| 1     | `1`  | 9     | `9`  | 17    | `H`  | 25    | `P`  |
+| 2     | `2`  | 10    | `A`  | 18    | `I`  | 26    | `Q`  |
+| 3     | `3`  | 11    | `B`  | 19    | `J`  | 27    | `R`  |
+| 4     | `4`  | 12    | `C`  | 20    | `K`  | 28    | `S`  |
+| 5     | `5`  | 13    | `D`  | 21    | `L`  | 29    | `T`  |
+| 6     | `6`  | 14    | `E`  | 22    | `M`  | 30    | `U`  |
+| 7     | `7`  | 15    | `F`  | 23    | `N`  | 31    | `V`  |
+
+This does not differ from the standard, but the mapping has been included here for reference.
+
+### Base64URL Encoding ###
+
 Data carried within the message segments is encoded using [base64url][4] in order to protect the integrity of the data and allow for encryption of the data.  The alphabet used for the encoding, called the Booze Compensation Alphabet (BCA), is slightly different from the standard alphabet to prevent corruption of the data when a character which is [intoxicated][5] sends a message.
 
 | Value | Char | Value | Char | Value | Char | Value | Char |
@@ -111,38 +154,6 @@ Data carried within the message segments is encoded using [base64url][4] in orde
 
 The only differences from the standard are the substitution of `$` for `S` and `*` for `s`, but the entire mapping has been included here for reference.
 
-### Segment Flags ###
-
-The __flags__/__termflags__ field is a 5-bit vector representing the following boolean flags.
-
-| Bit | Decimal | Octal | Hexadecimal | Constant | Use |
-| :-: | :-----: | :---: | :---------: | :------: | --- |
-| 0 | 16 | 020 | 0x10 | `GW_SEG_END` | Last segment in the message |
-| 1 | 8  | 010 | 0x08 | `GW_SEG_CTL` | Administrative control message |
-| 2 | 4  | 004 | 0x04 | `GW_SEG_REQ` | Administrative request message |
-| 3 | 2  | 002 | 0x02 | `GW_SEG_RES` | Administrative response message |
-| 4 | 1  | 001 | 0x01 | - | Reserved |
-
-### Flag Vector and Sequence Number Encoding ###
-
-The segment flag vector, a 5-bit boolean vector, and the segment sequence number, an unsigned integer from 0 to 31, are both encoded in a single ASCII character using [base32hex][3] encoding without padding.
-
-| Value | Char | Value | Char | Value | Char | Value | Char |
-| :---: | :--: | :---: | :--: | :---: | :--: | :---: | :--: |
-| 0     | `0`  | 8     | `8`  | 16    | `G`  | 24    | `O`  |
-| 1     | `1`  | 9     | `9`  | 17    | `H`  | 25    | `P`  |
-| 2     | `2`  | 10    | `A`  | 18    | `I`  | 26    | `Q`  |
-| 3     | `3`  | 11    | `B`  | 19    | `J`  | 27    | `R`  |
-| 4     | `4`  | 12    | `C`  | 20    | `K`  | 28    | `S`  |
-| 5     | `5`  | 13    | `D`  | 21    | `L`  | 29    | `T`  |
-| 6     | `6`  | 14    | `E`  | 22    | `M`  | 30    | `U`  |
-| 7     | `7`  | 15    | `F`  | 23    | `N`  | 31    | `V`  |
-
-This does not differ from the standard, but the mapping has been included here for reference.
-
-## Version 2 Adaptation Layer ##
-
-:construction: *This section in progress.* :construction: 
 
 [1]: http://en.wikipedia.org/wiki/Augmented_Backus%E2%80%93Naur_Form
 [2]: http://www.wowwiki.com/ValidChatMessageCharacters
