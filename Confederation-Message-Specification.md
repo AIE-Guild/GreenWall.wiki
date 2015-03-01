@@ -86,10 +86,6 @@ B64BCA      = %x24 / %x2A / %x2D / %x30-39 / %x41-5A / %x5F / %x61-7A
 
 - __B64BCA__ : A character in the [base64url][4] alphabet described in the next section. 
 
-### Data Encoding ###
-
-Data carried within the message segments is encoded using Base64URL encoding in order to protect the integrity of the data and allow for encryption of the data.
-
 ### Segment Flags ###
 
 The __flags__/__termflags__ field is a 5-bit vector representing the following boolean flags.
@@ -109,6 +105,10 @@ The segment flag vector, a 5-bit boolean vector, and the segment sequence number
 ## Version 2 Adaptation Layer ##
 
 :construction: *This section in progress.* :construction: 
+
+### Data Encoding ###
+
+Data carried within the message segments is encoded using Base64URL encoding in order to protect the integrity of the data and allow for encryption of the data.
 
 ## Appendices ##
 
