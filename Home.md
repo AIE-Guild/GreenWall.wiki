@@ -5,6 +5,7 @@ Welcome to the GitHub wiki for GreenWall!  Here you will find all of the officia
 * [[User Documentation]].
 * [[Quick-Start Guide|Guild Quickstart]], for busy guild officers.
 * [[Configuration Guide]], for details on all of the configuration options.
+* [[Collecting Debugging Information]], when you have a problem.
 * [[Connected Realms]], how to avoid issues with GreenWall on connected realms.
 
 ## Developer Documentation ##
