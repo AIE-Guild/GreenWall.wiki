@@ -29,6 +29,7 @@ CMCHAR      = %x01-09 / %x0B-7B / %x7C-7E
   - `N` : GreenWall client notice.  Not shown to the user.
   - `R` : GreenWall client request.  This initiates an action by other GreenWall clients.
   - `M` : Addon chat text.  Not currently implemented.
+  - `E` : External, used by the GreenWall API.
 
 - __guild-id__ : This is a short identifier (or tag) for the co-guild which the sender is a member of.</dd>
 
