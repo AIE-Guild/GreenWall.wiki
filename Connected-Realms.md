@@ -22,7 +22,7 @@ You must have the guild names configured as follows in all of the co-guilds.
 
 If you do not know what the fully qualified name of your guild is, you can run the following script while logged in to display the name.
 
-    /script local name, _, _, realm = GetGuildInfo('player'); if realm == nil then realm = GetRealmName() end; print(name .. '-' .. realm:gsub("%s+", ""));
+    /script local name, _, _, realm = GetGuildInfo('player') if name == nil then print("not in a guild") else if realm == nil then realm = GetRealmName() end print(name .. '-' .. realm:gsub("%s+", "")) end
 
 # Why this is necessary
 
