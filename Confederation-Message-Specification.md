@@ -55,14 +55,12 @@ termseg     = version "#" guild-id "#" conf-id "#" termflags sequence "#" data
 version     = "2"
 guild-id    = *24( TAGCHAR )
 conf-id     = *24( TAGCHAR )
-flags       = B32HLO
-termflags   = B32HHI
-sequence    = B32HLO / B32HHI
+flags       = B32H
+sequence    = B32H
 data        = *( B64BCA )
 
 TAGCHAR     = %x20-22 / %24-7B / %x7D-7E
-B32HLO      = %x30-39 / %x41-46
-B32HHI      = %x47-56
+B32H        = %x30-39 / %x41-56
 B64BCA      = %x24 / %x2A / %x2D / %x30-39 / %x41-5A / %x5F / %x61-7A 
 ```
 ### Variables ###
@@ -83,7 +81,7 @@ B64BCA      = %x24 / %x2A / %x2D / %x30-39 / %x41-5A / %x5F / %x61-7A
 
 - __TAGCHAR__ : ASCII character accepted for chat messages by the [WoW API][2] and excluding the separator character, `#`.
 
-- __B32HLO__, __B32HHI__ : A 5-bit integer encoded using [base32hex][3] encoding without padding. __B32HLO__ vector has the high-order bit cleared and __B32HHI__ has the high-order bit set.
+- __B32H__ : A 5-bit integer encoded using [base32hex][3] encoding without padding.
 
 - __B64BCA__ : A character in the [base64url][4] alphabet described in the next section. 
 
