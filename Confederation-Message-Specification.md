@@ -47,10 +47,9 @@ CMCHAR      = %x01-09 / %x0B-7B / %x7C-7E
 ### Syntax ###
 
 ```
-message     = *( segment ) termseg
+message     = *( segment )
 
 segment     = version "#" guild-id "#" conf-id "#" flags sequence "#" data
-termseg     = version "#" guild-id "#" conf-id "#" termflags sequence "#" data
 
 version     = "2"
 guild-id    = *24( TAGCHAR )
