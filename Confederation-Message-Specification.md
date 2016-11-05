@@ -94,7 +94,28 @@ B64BCA      = %x24 / %x2A / %x2D / %x30-39 / %x41-5A / %x5F / %x61-7A
 
 ## Version 2 Adaptation Layer ##
 
-:construction: *This section in progress.* :construction: 
+### Syntax ###
+
+```
+message         = header data
+header          = 3B32H
+payload         = *6400( B64BCA )
+```
+
+### Fields ###
+
+- __header__ : A 15-bit field encoded in three ASCII characters using [base32hex][3].  The header contains two fields.  
+
+  - __control__ : The two highest order bits are control bits.
+
+    | Bit | Decimal | Octal | Hexadecimal | Constant | Use |
+    | :-: | :-----: | :---: | :---------: | :------: | --- |
+    | 0 | 16,384 | 40 000 | 0x4000 | `GW_ALM_ENC` | Data is encrypted |
+    | 1 | 8,192  | 20 000 | 0x2000 | `GW_ALM_RES` | Reserved |
+
+  - __length__ : The remaining 13 bits are an unsigned integer value representing the length of the payload.
+
+- __payload__ : A sequence of up to 6,400 characters representing a [base64url][4] encoded payload.
 
 ### Data Encoding ###
 
