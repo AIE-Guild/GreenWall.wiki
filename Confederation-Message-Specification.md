@@ -73,7 +73,7 @@ B64BCA      = %x24 / %x2A / %x2D / %x30-39 / %x41-5A / %x5F / %x61-7A
 
 - __guild-id__ : This is a short identifier (or tag) for the guild.  This may be used by the receiver for filtering purposes.
 
-- __flags__, __termflags__ : A set of segment options represented as a 5-bit vector and encoded using [base32hex][3] encoding without padding.  The __flags__ vector has the high-order bit cleared and __termflags__ has the high-order bit set. 
+- __flags__ : A set of segment options represented as a 5-bit vector and encoded using [base32hex][3] encoding without padding.
 
 - __sequence__ : A sequence number between 0 and 31, inclusive, representing the position of the segment within the message.  This field is encoded using [base32hex][3] encoding without padding.
 
