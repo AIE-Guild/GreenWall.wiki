@@ -110,8 +110,8 @@ payload         = *6400( B64BCA )
 
     | Bit | Decimal | Octal | Hexadecimal | Constant | Use |
     | :-: | :-----: | :---: | :---------: | :------: | --- |
-    | 0 | 16,384 | 40 000 | 0x4000 | `GW_ALM_ENC` | Data is encrypted |
-    | 1 | 8,192  | 20 000 | 0x2000 | `GW_ALM_RES` | Reserved |
+    | 0 | 2 | 002 | 0x2 | `GW_ALM_ENC` | Data is encrypted |
+    | 1 | 1  | 001 | 0x1 | `GW_ALM_RES` | Reserved |
 
   - __length__ : The remaining 13 bits are an unsigned integer value representing the length of the payload.
 
