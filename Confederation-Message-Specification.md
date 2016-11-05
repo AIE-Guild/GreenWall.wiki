@@ -18,7 +18,7 @@ TAGCHAR     = %x20-22 / %24-7B / %x7D-7E
 CMCHAR      = %x01-09 / %x0B-7B / %x7C-7E
 ```
 
-### Variables ###
+### Fields ###
 
 - __message__ : The entire message must be 255 characters or shorter.
 
@@ -62,7 +62,7 @@ TAGCHAR     = %x20-22 / %24-7B / %x7D-7E
 B32H        = %x30-39 / %x41-56
 B64BCA      = %x24 / %x2A / %x2D / %x30-39 / %x41-5A / %x5F / %x61-7A 
 ```
-### Variables ###
+### Fields ###
 
 - __message__, __segment__ : A single message may be sent in multiple segments, which prevents clipping of large strings in guild chat..
 
@@ -72,7 +72,15 @@ B64BCA      = %x24 / %x2A / %x2D / %x30-39 / %x41-5A / %x5F / %x61-7A
 
 - __guild-id__ : This is a short identifier (or tag) for the guild.  This may be used by the receiver for filtering purposes.
 
-- __flags__ : A set of segment options represented as a 5-bit vector and encoded using [base32hex][3] encoding without padding.
+- __flags__ : A set of segment options represented as a 5-bit vector and encoded using [base32hex][3] encoding without padding representing the following boolean flags.
+
+  | Bit | Decimal | Octal | Hexadecimal | Constant | Use |
+  | :-: | :-----: | :---: | :---------: | :------: | --- |
+  | 0 | 16 | 020 | 0x10 | `GW_SEG_END` | Last segment in the message |
+  | 1 | 8  | 010 | 0x08 | `GW_SEG_CTL` | Administrative control message |
+  | 2 | 4  | 004 | 0x04 | `GW_SEG_REQ` | Administrative request message |
+  | 3 | 2  | 002 | 0x02 | `GW_SEG_RES` | Administrative response message |
+  | 4 | 1  | 001 | 0x01 | - | Reserved |
 
 - __sequence__ : A sequence number between 0 and 31, inclusive, representing the position of the segment within the message.  This field is encoded using [base32hex][3] encoding without padding.
 
@@ -83,22 +91,6 @@ B64BCA      = %x24 / %x2A / %x2D / %x30-39 / %x41-5A / %x5F / %x61-7A
 - __B32H__ : A 5-bit integer encoded using [base32hex][3] encoding without padding.
 
 - __B64BCA__ : A character in the [base64url][4] alphabet described in the next section. 
-
-### Segment Flags ###
-
-The __flags__/__termflags__ field is a 5-bit vector representing the following boolean flags.
-
-| Bit | Decimal | Octal | Hexadecimal | Constant | Use |
-| :-: | :-----: | :---: | :---------: | :------: | --- |
-| 0 | 16 | 020 | 0x10 | `GW_SEG_END` | Last segment in the message |
-| 1 | 8  | 010 | 0x08 | `GW_SEG_CTL` | Administrative control message |
-| 2 | 4  | 004 | 0x04 | `GW_SEG_REQ` | Administrative request message |
-| 3 | 2  | 002 | 0x02 | `GW_SEG_RES` | Administrative response message |
-| 4 | 1  | 001 | 0x01 | - | Reserved |
-
-### Flag Vector and Sequence Number Encoding ###
-
-The segment flag vector, a 5-bit boolean vector, and the segment sequence number, an unsigned integer from 0 to 31, are both encoded in a single ASCII character using Base32Hex encoding without padding.
 
 ## Version 2 Adaptation Layer ##
 
