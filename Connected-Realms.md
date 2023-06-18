@@ -1,4 +1,4 @@
-Blizzard introduced connected realms in [patch 5.4](http://us.battle.net/wow/en/blog/10551009).  It is a feature that allows players to join guilds that exist on a limited set of realms that are associated with the player's realm.  Blizzard publishes a [list of all connected realms](http://eu.battle.net/wow/en/forum/topic/8715582685).
+Blizzard introduced connected realms in [patch 5.4](https://worldofwarcraft.blizzard.com/en-gb/news/10551009/patch-54-feature-preview-connected-realms).  It is a feature that allows players to join guilds that exist on a limited set of realms that are associated with the player's realm.  Blizzard publishes a [list of all connected realms](https://us.battle.net/support/en/article/14296).
 
 GreenWall fully supports the confederation of guilds across connected realms, but the configuration of GreenWall on realms that are connected to other realms requires additional are in configuration.
 
